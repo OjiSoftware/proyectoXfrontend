@@ -74,6 +74,12 @@ export interface SalesKpisResult {
     unitsPerTransaction: number;
     previousPeriodTotalSales: number;
     salesGrowthPercentage: number | null;
+    previousPeriodAverageTicket: number;
+    ticketGrowthPercentage: number | null;
+    previousPeriodTransactionsCount: number;
+    transactionsGrowthPercentage: number | null;
+    previousPeriodUnitsPerTransaction: number;
+    unitsPerTransactionGrowthPercentage: number | null;
     transactionsByPeriod: TransactionPeriodPoint[];
 }
 
@@ -99,6 +105,8 @@ export interface ProfitabilityKpis {
     totalCost: number;
     grossProfit: number;
     grossMarginPercentage: number;
+    previousPeriodGrossMarginPercentage: number | null;
+    grossMarginChange: number | null;
     expenses: number;
     expensesLoaded: boolean;
     netProfit: number;
@@ -109,6 +117,8 @@ export interface ProfitabilityResult {
     period: {
         from: string;
         to: string;
+        previousFrom: string;
+        previousTo: string;
     };
     kpis: ProfitabilityKpis;
     products: ProductMarginItem[];
