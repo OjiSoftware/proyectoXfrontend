@@ -105,6 +105,7 @@ export default function CreateProductPage() {
                 costPrice: costPrice > 0 ? costPrice : null,
                 // Blindaje de stock: aseguramos que sea entero y no negativo
                 stock: Math.max(0, Math.floor(Number(formData.stock) || 0)),
+                minStock: Math.max(0, Math.floor(Number(minStock) || 0)),
             });
 
             toast.success("¡Producto creado con éxito!", { id: loadingToast });

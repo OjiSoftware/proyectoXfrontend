@@ -14,6 +14,7 @@ import { productApi } from "@/services/ProductService";
 import { ROUTES } from "@/constants/routes";
 import toast from "react-hot-toast";
 import { buildProductExportSheet } from "@/helpers/productExport";
+import { isLowStock } from "@/helpers/stock.helper";
 
 export default function ProductsPage() {
     const location = useLocation();
@@ -78,7 +79,7 @@ export default function ProductsPage() {
     const { disableProduct, loading } = useDisableProduct(setProducts);
 
     // --- ALERTAS ESPECÍFICAS SOLICITADAS ---
-    const lowStockProducts = useMemo(() => products.filter(p => (p.stock ?? 0) > 0 && (p.stock ?? 0) <= 5), [products]);
+    const lowStockProducts = useMemo(() => products.filter(p => isLowStock(p)), [products]);
     const outOfStockProducts = useMemo(() => products.filter(p => !p.stock || p.stock <= 0), [products]);
     const hiddenProducts = useMemo(() => products.filter(p => !p.showingInCatalog), [products]);
     const lowStockCount = lowStockProducts.length;
@@ -113,9 +114,9 @@ export default function ProductsPage() {
 
             // Filtro de stock
             const stock = p.stock ?? 0;
-            if (filterStock === 'low' && !(stock > 0 && stock <= 5)) return false;
+            if (filterStock === 'low' && !isLowStock(p)) return false;
             if (filterStock === 'out' && stock > 0) return false;
-            if (filterStock === 'ok' && stock <= 5) return false;
+            if (filterStock === 'ok' && (stock <= 0 || isLowStock(p))) return false;
 
             // Filtro de visibilidad
             if (filterVisibility === 'visible' && !p.showingInCatalog) return false;

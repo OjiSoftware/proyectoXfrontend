@@ -23,6 +23,7 @@ export function useProductEdit() {
         showingInCatalog: false,
         isOffer: false,
         stock: 0,
+        minStock: 0,
         imageUrl: "",
         unit: "",
     });
@@ -82,6 +83,7 @@ export function useProductEdit() {
                     description: productData.description || "",
                     showingInCatalog: productData.showingInCatalog ?? false,
                     stock: productData.stock || 0,
+                    minStock: productData.minStock ?? 0,
                     imageUrl: productData.imageUrl || "",
                     unit: productData.unit ?? "",
                     isOffer: productData.isOffer ?? false,
