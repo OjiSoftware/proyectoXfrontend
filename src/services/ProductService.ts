@@ -4,7 +4,7 @@ const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
 
 export const productApi = {
     getById: async (id: string) => {
-        const response = await fetch(`${BASE_URL}/products/${id}`);
+        const response = await fetch(`${BASE_URL}/products/${id}`, { credentials: "include" });
         if (!response.ok) throw new Error("Error al obtener producto");
         return response.json();
     },
@@ -12,6 +12,7 @@ export const productApi = {
     update: async (id: string, data: any) => {
         const response = await fetch(`${BASE_URL}/products/${id}`, {
             method: "PUT",
+            credentials: "include",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(data),
         });
@@ -27,6 +28,7 @@ export const productApi = {
     create: async (data: any) => {
         const response = await fetch(`${BASE_URL}/products`, {
             method: "POST",
+            credentials: "include",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(data),
         });
@@ -66,7 +68,7 @@ export const productApi = {
     },
 
     getAllProducts: async () => {
-        const response = await fetch(`${BASE_URL}/products`);
+        const response = await fetch(`${BASE_URL}/products`, { credentials: "include" });
         if (!response.ok) throw new Error("Error al traer los productos");
         return response.json();
     },
