@@ -18,6 +18,7 @@ import { Link } from "react-router-dom";
 import { ROUTES } from "@/constants/routes";
 import { CheckCircle, Package } from "lucide-react";
 import { ProductDetailsModal } from "@/components/ProductDetailsModal";
+import { isLowStock } from "@/helpers/stock.helper";
 
 // Extendemos Product internamente para que TS sepa que trae el originalIndex
 type ProductWithIndex = Product & { originalIndex?: number };
@@ -99,7 +100,7 @@ export function ProductsTable({
           products.map((product) => {
             const stock = product.stock ?? 0;
             const isOut = stock <= 0;
-            const isLow = stock > 0 && stock <= 5;
+            const isLow = isLowStock(product);
 
             const borderClass = isOut
               ? "border-rose-500/25 hover:border-rose-500/40"

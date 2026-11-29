@@ -54,8 +54,11 @@ export default function EditProductPage() {
             if (formData.price > 0) {
                 setPriceInput(formData.price.toString());
             }
+            if (formData.minStock && formData.minStock > 0) {
+                setMinStock(formData.minStock.toString());
+            }
         }
-    }, [formData.barcode, formData.costPrice, formData.price, setPriceInput]);
+    }, [formData.barcode, formData.costPrice, formData.price, formData.minStock, setPriceInput]);
 
     /*     const filteredSubCategories = subCategories.filter(
             (sub) => sub.categoryId === formData.categoryId,
@@ -191,6 +194,7 @@ export default function EditProductPage() {
                 barcode: barcode.trim(),
                 name: formData.name.trim(),
                 stock: Math.max(0, Math.floor(Number(formData.stock) || 0)),
+                minStock: Math.max(0, Math.floor(Number(minStock) || 0)),
                 price: Math.max(0, formData.price),
                 costPrice: costPrice > 0 ? costPrice : null,
                 description: formData.description.trim(),

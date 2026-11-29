@@ -19,6 +19,7 @@ export interface Product {
     providerId?: number | null;
     provider?: Provider | null;
     stock?: number;
+    minStock?: number;
     unit?: string | null;
     status?: boolean;
     isOffer?: boolean;
@@ -35,6 +36,7 @@ export interface ProductEditFrontend {
     providerId?: number | null;
     /* subCategoryId: number; */
     stock: number;
+    minStock?: number;
     price: number;
     costPrice?: number | null;
     description: string;
