@@ -6,6 +6,7 @@ export const clientApi = {
   create: async (data: any) => {
     const response = await fetch(`${BASE_URL}/clients`, {
       method: "POST",
+      credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });
@@ -14,7 +15,7 @@ export const clientApi = {
   },
 
   getAllClients: async () => {
-    const response = await fetch(`${BASE_URL}/clients`);
+    const response = await fetch(`${BASE_URL}/clients`, { credentials: "include" });
     if (!response.ok) throw new Error("Error al traer los clientes");
     return response.json();
   },
@@ -22,6 +23,7 @@ export const clientApi = {
   update: async (id: number | string, data: any) => {
     const response = await fetch(`${BASE_URL}/clients/${id}`, {
       method: "PUT",
+      credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });

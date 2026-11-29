@@ -14,6 +14,7 @@ export const brandApi = {
     create: async (data: { name: string; /* subCategoryId: number  */ }) => {
         const response = await fetch(`${BASE_URL}/brands`, {
             method: "POST",
+            credentials: "include",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(data),
         });
@@ -28,6 +29,7 @@ export const brandApi = {
     ) => {
         const response = await fetch(`${BASE_URL}/brands/${id}`, {
             method: "PUT",
+            credentials: "include",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(data),
         });
@@ -39,6 +41,7 @@ export const brandApi = {
     delete: async (id: string | number) => {
         const response = await fetch(`${BASE_URL}/brands/${id}`, {
             method: "DELETE",
+            credentials: "include",
         });
         if (!response.ok) throw new Error("Error al eliminar marca");
         return response.json();
